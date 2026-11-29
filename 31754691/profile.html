@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cristian Pérez</title>
+  <link rel="icon" sizes="192x192" href="../icon/cropped-logonuevo-32x32.png">
+  <link rel="icon" sizes="32x32" href="../icon/cropped-logonuevo-192x192.png">
+  
+  <style>
+    @import "../css/_theme.css";
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: var(--primary-font);
+    }
+
+    body {
+        background-color: #f4f4f4;
+        padding: 40px 20px;
+    }
+
+    .profile-card {
+        max-width: 1000px;
+        margin: 0 auto;
+        display: flex;
+        background-color: #ffffff;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+        overflow: hidden;
+    }
+
+    .profile-image-box {
+        flex: 0 0 310px;
+        background-color: var(--main-color);
+        display: flex;
+    }
+
+    .profile-image-box img {
+        width: calc(100% - 10px);
+        height: 100%;
+        object-fit: cover;
+        border-bottom-right-radius: 55px;
+        display: block;
+    }
+
+    .profile-details {
+        flex: 1;
+        padding: 25px 35px;
+    }
+
+    .profile-name {
+        color: var(--main-color);
+        font-size: 2.1rem;
+        margin-bottom: 16px;
+    }
+
+    .profile-bio {
+        font-family: var(--flex-font);
+        font-style: italic;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        color: #333333;
+        margin-bottom: 22px;
+    }
+
+    .profile-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 22px;
+        font-size: 0.95rem;
+    }
+
+    .profile-table td {
+        padding: 5px 10px 5px 0;
+        vertical-align: top;
+    }
+
+    .profile-table td:first-child {
+        width: 240px;
+    }
+
+    .profile-contact {
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    .profile-contact a {
+        color: var(--main-color);
+    }
+
+    .profile-contact a:active {
+        color: var(--accent-color);
+    }
+  </style>
+</head>
+<body>
+
+    <header></header>
+
+    <section class="profile-card">
+        <div class="profile-image-box">
+            <img src="/31754691/31754691.jpeg" alt="Foto de Cristian Pérez">
+        </div>
+
+        <div class="profile-details">
+            <h1 class="profile-name">Cristian Pérez</h1>
+
+            <p class="profile-bio">
+                Soy estudiante de Computación en la Universidad Central de Venezuela (UCV), 
+                actualmente cursando el sexto semestre de la carrera. Me apasiona el desarrollo de software y el área de redes 
+                y telecomunicaciones.
+            </p>
+
+            <table class="profile-table">
+                <tr>
+                    <td>Mi color favorito es:</td>
+                    <td>Negro</td>
+                </tr>
+                <tr>
+                    <td>Mi libro favorito es:</td>
+                    <td>Antología poética - Mario Benedetti</td>
+                </tr>
+                <tr>
+                    <td>Mi género musical favorito es:</td>
+                    <td>Tech House</td>
+                </tr>
+                <tr>
+                    <td>Mi videojuego favorito es:</td>
+                    <td>Valorant</td>
+                </tr>
+                <tr>
+                    <td><strong>Lenguajes aprendidos:</strong></td>
+                    <td><strong>C/C++, Python, Java, SQL, Haskell, Prolog</strong></td>
+                </tr>
+            </table>
+
+            <p class="profile-contact">
+                Si necesitan comunicarse conmigo me pueden escribir a:<br>
+                <a href="mailto:contacto.cristiandesigns@gmail.com">contacto.cristiandesigns@gmail.com</a>
+            </p>
+        </div>
+    </section>
+
+    <footer></footer>
+
+</body>
+</html>
