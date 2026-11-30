@@ -109,6 +109,13 @@ header {
     border-bottom: 10px solid var(--main-color);
     display: flex;
     flex-direction: column;
+    transition: transform 0.3s ease, border-bottom-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.student-card:hover {
+    transform: scale(1.06) rotate(4deg);
+    border-bottom-color: var(--accent-color);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
 }
 
 .card-img-wrapper {
