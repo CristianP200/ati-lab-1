@@ -1,0 +1,222 @@
+@import "./_theme.css";
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: var(--primary-font);
+}
+
+body {
+    background-color: var(--grey-50);
+    color: var(--grey-950);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: var(--main-color);
+    border-bottom: 2px solid var(--grey-100);
+    padding: 12px 0;
+}
+
+.navbar {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.logo-sub {
+    font-size: 0.95rem;
+    font-weight: normal;
+    margin: 0 2px;
+}
+
+.search-form {
+    display: flex;
+    flex: 1;
+    max-width: 400px;
+}
+
+.search-form input {
+    width: 100%;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 20px 0 0 20px;
+    outline: none;
+    font-size: 0.95rem;
+}
+
+.search-form button {
+    padding: 10px 24px;
+    border: none;
+    background-color: var(--accent-color);
+    color: var(--white);
+    font-weight: bold;
+    border-radius: 0 20px 20px 0;
+    cursor: pointer;
+}
+
+.user-icon img {
+    width: 45px;
+    height: 45px;
+    padding: 8px;
+    border-radius: 50%;
+    background-color: var(--accent-color);
+    display: block;
+}
+
+.directory-section {
+    max-width: 1100px;
+    width: 100%;
+    margin: 30px auto;
+    padding: 0 20px;
+    flex: 1;
+}
+
+.semester-title {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    color: var(--grey-950);
+}
+
+.students-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px 50px;
+}
+
+.student-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border-bottom: 10px solid var(--main-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.card-img-wrapper {
+    width: 100%;
+    height: 300px;
+    background-color: var(--grey-950);
+}
+
+.card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-footer {
+    padding: 14px 16px;
+    background-color: var(--white);
+}
+
+.card-footer p {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--grey-950);
+}
+
+.profile-container {
+    max-width: 1100px;
+    width: 100%;
+    margin: 35px auto;
+    padding: 0 20px;
+    flex: 1;
+}
+
+.profile-card {
+    display: flex;
+    background-color: var(--white);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+}
+
+.profile-image-box {
+    flex: 0 0 310px;
+    background-color: var(--main-color);
+    display: flex;
+}
+
+.profile-image-box img {
+    width: calc(100% - 10px);
+    height: 100%;
+    object-fit: cover;
+    border-bottom-right-radius: 55px;
+    display: block;
+}
+
+.profile-details {
+    flex: 1;
+    padding: 25px 35px;
+}
+
+.profile-name {
+    color: var(--main-color);
+    font-size: 2.1rem;
+    margin-bottom: 16px;
+}
+
+.profile-bio {
+    font-family: var(--flex-font);
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--grey-800);
+    margin-bottom: 22px;
+}
+
+.profile-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 22px;
+    font-size: 0.95rem;
+}
+
+.profile-table td {
+    padding: 5px 10px 5px 0;
+    vertical-align: top;
+}
+
+.profile-table td:first-child {
+    width: 240px;
+}
+
+.profile-contact {
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.profile-contact a {
+    color: var(--main-color);
+}
+
+.profile-contact a:active {
+    color: var(--accent-color);
+}
+
+footer {
+    border-top: 2px solid var(--grey-100);
+    text-align: center;
+    padding: 22px 20px;
+    color: var(--grey-400);
+    font-size: 0.85rem;
+    margin-top: auto;
+}
