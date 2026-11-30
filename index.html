@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATI[UCV]Log 2026-2</title>
+    <link rel="icon" sizes="32x32" href="./icon/cropped-logonuevo-32x32.png">
+    <link rel="icon" sizes="192x192" href="./icon/cropped-logonuevo-192x192.png">
+    <style>
+        @import "./css/_theme.css";
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--primary-font);
+        }
+
+        body {
+            background-color: var(--grey-50);
+            color: var(--grey-950);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: var(--main-color);
+            border-bottom: 2px solid var(--grey-100);
+            padding: 12px 0;
+        }
+
+        .navbar {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .logo-sub {
+            font-size: 0.95rem;
+            font-weight: normal;
+            margin: 0 2px;
+        }
+
+        .search-form {
+            display: flex;
+            flex: 1;
+            max-width: 450px;
+        }
+
+        .search-form input {
+            width: 100%;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 20px 0 0 20px;
+            outline: none;
+            font-size: 0.95rem;
+        }
+
+        .search-form button {
+            padding: 10px 24px;
+            border: none;
+            background-color: var(--accent-color);
+            color: var(--white);
+            font-weight: bold;
+            border-radius: 0 20px 20px 0;
+            cursor: pointer;
+        }
+
+        .user-icon img {
+            width: 45px;
+            height: 45px;
+            padding: 8px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            display: block;
+        }
+
+        .directory-section {
+            max-width: 1100px;
+            width: 100%;
+            margin: 30px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        .semester-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--grey-950);
+        }
+
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px 50px;
+        }
+
+        .student-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border-bottom: 10px solid var(--main-color);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-img-wrapper {
+            width: 100%;
+            height: 300px;
+            background-color: var(--grey-950);
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-footer {
+            padding: 14px 16px;
+            background-color: var(--white);
+        }
+
+        .card-footer p {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--grey-950);
+        }
+
+        footer {
+            border-top: 2px solid var(--grey-100);
+            text-align: center;
+            padding: 22px 20px;
+            color: var(--grey-400);
+            font-size: 0.85rem;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">ATI<span class="logo-sub">[UCV]</span>Log</a>
+
+            <form class="search-form" action="#" method="get">
+                <input type="text" name="buscar" placeholder="Nombre...">
+                <button type="submit">Buscar</button>
+            </form>
+
+            <a href="#" class="user-icon">
+                <img src="./icon/userIcon.svg" alt="Usuario">
+            </a>
+        </nav>
+    </header>
+
+    <section class="directory-section">
+        <h1 class="semester-title">Semestre 2026-2</h1>
+
+        <div class="students-grid">
+            <a href="#" class="student-card">
+                <div class="card-img-wrapper">
+                    <img src="./31754691/31754691.jpeg" alt="Cristian Pérez">
+                </div>
+                <div class="card-footer">
+                    <p>Cristian Pérez</p>
+                </div>
+            </a>
+
+            <a href="#" class="student-card">
+                <div class="card-img-wrapper">
+                    <img src="./Dummies/dummy1.png" alt="Helena Torres">
+                </div>
+                <div class="card-footer">
+                    <p>Helena Torres</p>
+                </div>
+            </a>
+
+            <a href="#" class="student-card">
+                <div class="card-img-wrapper">
+                    <img src="./Dummies/dummy2.png" alt="Carlos Blanco">
+                </div>
+                <div class="card-footer">
+                    <p>Carlos Blanco</p>
+                </div>
+            </a>
+
+            <a href="#" class="student-card">
+                <div class="card-img-wrapper">
+                    <img src="./Dummies/dummy3.png" alt="Juan Gutierrez">
+                </div>
+                <div class="card-footer">
+                    <p>Juan Gutierrez</p>
+                </div>
+            </a>
+
+            <a href="#" class="student-card">
+                <div class="card-img-wrapper">
+                    <img src="./Dummies/dummy4.png" alt="Isabel Contreras">
+                </div>
+                <div class="card-footer">
+                    <p>Isabel Contreras</p>
+                </div>
+            </a>
+
+            <a href="#" class="student-card">
+                <div class="card-img-wrapper">
+                    <img src="./Dummies/dummy5.png" alt="Gabriel Vargas">
+                </div>
+                <div class="card-footer">
+                    <p>Gabriel Vargas</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>Copyright &copy; 2026 Escuela de computación - ATI. Todos los derechos reservados</p>
+    </footer>
+
+</body>
+</html>
