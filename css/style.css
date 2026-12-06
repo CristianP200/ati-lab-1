@@ -7,6 +7,10 @@
     font-family: var(--primary-font);
 }
 
+html {
+    font-size: 16px;
+}
+
 body {
     background-color: var(--grey-50);
     color: var(--grey-950);
@@ -40,7 +44,7 @@ header {
 }
 
 .logo-sub {
-    font-size: 0.95rem;
+    font-size: 0.48em;
     font-weight: normal;
     margin: 0 2px;
 }
@@ -61,6 +65,7 @@ header {
 }
 
 .search-form button {
+    font-size: 0.95rem;
     padding: 10px 24px;
     border: none;
     background-color: var(--accent-color);
@@ -124,10 +129,12 @@ header {
     background-color: var(--grey-950);
 }
 
+.card-img-wrapper picture,
 .card-img-wrapper img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
 }
 
 .card-footer {
@@ -147,10 +154,14 @@ header {
     margin: 35px auto;
     padding: 0 20px;
     flex: 1;
+    display: flex;
+    align-items: center;
 }
 
 .profile-card {
+    width: 100%;
     display: flex;
+    flex-direction: row;
     background-color: var(--white);
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
     overflow: hidden;
@@ -159,6 +170,12 @@ header {
 .profile-image-box {
     flex: 0 0 310px;
     background-color: var(--main-color);
+    display: flex;
+}
+
+.profile-image-box picture {
+    width: 100%;
+    height: 100%;
     display: flex;
 }
 
@@ -172,6 +189,9 @@ header {
 
 .profile-details {
     flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     padding: 25px 35px;
 }
 
@@ -219,6 +239,20 @@ header {
     color: var(--accent-color);
 }
 
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.menu-toggle img {
+    width: 35px;
+    height: 35px;
+    display: block;
+}
+
 footer {
     border-top: 2px solid var(--grey-100);
     text-align: center;
@@ -226,4 +260,144 @@ footer {
     color: var(--grey-400);
     font-size: 0.85rem;
     margin-top: auto;
+}
+
+@media (min-width: 320px) and (max-width: 480px) {
+    html { font-size: 14px; }
+
+    .search-form,
+    .user-icon {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .students-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .profile-container {
+        margin: 0;
+        padding: 0;
+    }
+
+    .profile-card {
+        flex-direction: column;
+        box-shadow: none;
+    }
+
+    .profile-image-box {
+        flex: none;
+        width: 100%;
+        height: 360px;
+        padding-bottom: 10px;
+    }
+
+    .profile-image-box img {
+        width: 100%;
+        height: 100%;
+        border-bottom-right-radius: 55px;
+    }
+
+    .profile-details {
+        padding: 20px;
+    }
+
+    .profile-table td:first-child {
+        width: 45%;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    html { font-size: 15px; }
+
+    .search-form,
+    .user-icon {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .students-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+    }
+
+    .profile-container {
+        margin: 0;
+        padding: 0;
+    }
+
+    .profile-card {
+        flex-direction: column;
+        box-shadow: none;
+    }
+
+    .profile-image-box {
+        flex: none;
+        width: 100%;
+        height: 440px;
+        padding-bottom: 10px;
+    }
+
+    .profile-image-box img {
+        width: 100%;
+        height: 100%;
+        border-bottom-right-radius: 65px;
+    }
+
+    .profile-details {
+        padding: 25px 30px;
+    }
+
+    .profile-table td:first-child {
+        width: 210px;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    html { font-size: 15.5px; }
+
+    .navbar,
+    .directory-section,
+    .profile-container {
+        max-width: 960px;
+    }
+
+    .students-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+
+    .profile-image-box {
+        flex: 0 0 260px;
+    }
+
+    .profile-details {
+        padding: 22px 28px;
+    }
+
+    .profile-table td:first-child {
+        width: 200px;
+    }
+}
+
+@media (min-width: 1025px) and (max-width: 1200px) {
+    html { font-size: 16px; }
+
+    .navbar,
+    .directory-section,
+    .profile-container {
+        max-width: 1100px;
+    }
+
+    .students-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 35px 50px;
+    }
 }

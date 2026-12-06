@@ -22,52 +22,60 @@
             <a href="#" class="user-icon">
                 <img src="../icon/userIcon.svg" alt="Usuario">
             </a>
+            <button class="menu-toggle" type="button" aria-label="Menú">
+                <img src="../icon/menuIcon.svg" alt="Menú">
+            </button>
         </nav>
     </header>
 
-    <section class="profile-card">
-        <div class="profile-image-box">
-            <img src="/31754691/31754691.jpeg" alt="Foto de Cristian Pérez">
-        </div>
+    <main class="profile-container">
+        <section class="profile-card">
+            <div class="profile-image-box">
+                <picture>
+                    <source media="(min-width: 769px)" srcset="./31754691Big.jpg">
+                    <img src="./31754691Small.jpg" alt="Foto de Cristian Pérez">
+                </picture>
+            </div>
 
-        <div class="profile-details">
-            <h1 class="profile-name">Cristian Pérez</h1>
+            <div class="profile-details">
+                <h1 class="profile-name">Cristian Pérez</h1>
 
-            <p class="profile-bio">
-                Soy estudiante de Computación en la Universidad Central de Venezuela (UCV), 
-                actualmente cursando el sexto semestre de la carrera. Me apasiona el desarrollo de software y el área de redes 
-                y telecomunicaciones.
-            </p>
+                <p class="profile-bio">
+                    Soy estudiante de Computación en la Universidad Central de Venezuela (UCV), 
+                    actualmente cursando el sexto semestre de la carrera. Me apasiona el desarrollo de software y el área de redes 
+                    y telecomunicaciones.
+                </p>
 
-            <table class="profile-table">
-                <tr>
-                    <td>Mi color favorito es:</td>
-                    <td>Negro</td>
-                </tr>
-                <tr>
-                    <td>Mi libro favorito es:</td>
-                    <td>Antología poética - Mario Benedetti</td>
-                </tr>
-                <tr>
-                    <td>Mi género musical favorito es:</td>
-                    <td>Tech House</td>
-                </tr>
-                <tr>
-                    <td>Mi videojuego favorito es:</td>
-                    <td>Valorant</td>
-                </tr>
-                <tr>
-                    <td><strong>Lenguajes aprendidos:</strong></td>
-                    <td><strong>C/C++, Python, Java, SQL, Haskell, Prolog</strong></td>
-                </tr>
-            </table>
+                <table class="profile-table">
+                    <tr>
+                        <td>Mi color favorito es:</td>
+                        <td>Negro</td>
+                    </tr>
+                    <tr>
+                        <td>Mi libro favorito es:</td>
+                        <td>Antología poética - Mario Benedetti</td>
+                    </tr>
+                    <tr>
+                        <td>Mi género musical favorito es:</td>
+                        <td>Tech House</td>
+                    </tr>
+                    <tr>
+                        <td>Mi videojuego favorito es:</td>
+                        <td>Valorant</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Lenguajes aprendidos:</strong></td>
+                        <td><strong>C/C++, Python, Java, SQL, Haskell, Prolog</strong></td>
+                    </tr>
+                </table>
 
-            <p class="profile-contact">
-                Si necesitan comunicarse conmigo me pueden escribir a:<br>
-                <a href="mailto:contacto.cristiandesigns@gmail.com">contacto.cristiandesigns@gmail.com</a>
-            </p>
-        </div>
-    </section>
+                <p class="profile-contact">
+                    Si necesitan comunicarse conmigo me pueden escribir a:<br>
+                    <a href="mailto:contacto.cristiandesigns@gmail.com">contacto.cristiandesigns@gmail.com</a>
+                </p>
+            </div>
+        </section>
+    </main>
 
     <footer>
         <p>Copyright &copy; 2026 Escuela de computación - ATI. Todos los derechos reservados</p>
