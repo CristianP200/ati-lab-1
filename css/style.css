@@ -104,6 +104,13 @@ header {
     gap: 35px 50px;
 }
 
+.no-results-message {
+    grid-column: 1 / -1;
+    font-size: 1.05rem;
+    color: var(--accent-color);
+    text-align: center;
+}
+
 .student-card {
     background-color: var(--white);
     border-radius: 12px;
