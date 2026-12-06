@@ -1,0 +1,14 @@
+const profile = {
+	"name":"Cristian Pérez",
+	"description":"Soy estudiante de Computación en la Universidad Central de Venezuela (UCV), actualmente cursando el sexto semestre de la carrera. Me apasiona el desarrollo de software y el área de redes y telecomunicaciones.",
+	"color":"Negro",
+	"book": ["Antología poética - Mario Benedetti"],
+	"music": ["Tech House"],
+	"video_game": ["Valorant"],
+	"language": ["C/C++", "Python", "Java", "SQL", "Haskell", "Prolog"],
+	"email":"contacto.cristiandesigns@gmail.com",
+	"ci":"31754691",
+	"gender":"masculino",
+	"birth_date":"11/08/2006",
+	"image_ext":".jpg"
+}
