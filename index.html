@@ -3,23 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ATI[UCV]Log 2026-2</title>
+    <title>ATI[UCV]Log</title>
     <link rel="icon" sizes="32x32" href="./icon/cropped-logonuevo-32x32.png">
     <link rel="icon" sizes="192x192" href="./icon/cropped-logonuevo-192x192.png">
     <link rel="stylesheet" href="./css/style.css">
+    <script type="text/javascript" src="./conf/configES.json" defer></script>
+    <script type="text/javascript" src="./js/index.js" defer></script>
 </head>
 <body>
 
     <header>
         <nav class="navbar">
-            <a href="#" class="logo">ATI<span class="logo-sub">[UCV]</span>Log</a>
+            <a href="./index.html" class="logo" id="logo"></a>
 
-            <form class="search-form" action="#" method="get">
-                <input type="text" name="buscar" placeholder="Nombre...">
-                <button type="submit">Buscar</button>
+            <form class="search-form" id="search-form" action="#" method="get">
+                <input type="text" id="search-input" name="buscar" placeholder="">
+                <button type="submit" id="search-btn"></button>
             </form>
 
-            <a href="#" class="user-icon">
+            <a href="#" class="user-icon" id="user-profile-link">
                 <img src="./icon/userIcon.svg" alt="Usuario">
             </a>
             <button class="menu-toggle" type="button" aria-label="Menú">
@@ -29,70 +31,12 @@
     </header>
 
     <section class="directory-section">
-        <h1 class="semester-title">Semestre 2026-2</h1>
-
-        <div class="students-grid">
-            <a href="./31754691/profile.html" class="student-card">
-                <div class="card-img-wrapper">
-                    <picture>
-                        <source media="(min-width: 769px)" srcset="./31754691/31754691Big.jpg">
-                        <img src="./31754691/31754691Small.jpg" alt="Cristian Pérez">
-                    </picture>
-                </div>
-                <div class="card-footer">
-                    <p>Cristian Pérez</p>
-                </div>
-            </a>
-
-            <a href="#" class="student-card">
-                <div class="card-img-wrapper">
-                    <img src="./Dummies/dummy1.png" alt="Helena Torres">
-                </div>
-                <div class="card-footer">
-                    <p>Helena Torres</p>
-                </div>
-            </a>
-
-            <a href="#" class="student-card">
-                <div class="card-img-wrapper">
-                    <img src="./Dummies/dummy2.png" alt="Carlos Blanco">
-                </div>
-                <div class="card-footer">
-                    <p>Carlos Blanco</p>
-                </div>
-            </a>
-
-            <a href="#" class="student-card">
-                <div class="card-img-wrapper">
-                    <img src="./Dummies/dummy3.png" alt="Juan Gutierrez">
-                </div>
-                <div class="card-footer">
-                    <p>Juan Gutierrez</p>
-                </div>
-            </a>
-
-            <a href="#" class="student-card">
-                <div class="card-img-wrapper">
-                    <img src="./Dummies/dummy4.png" alt="Isabel Contreras">
-                </div>
-                <div class="card-footer">
-                    <p>Isabel Contreras</p>
-                </div>
-            </a>
-
-            <a href="#" class="student-card">
-                <div class="card-img-wrapper">
-                    <img src="./Dummies/dummy5.png" alt="Gabriel Vargas">
-                </div>
-                <div class="card-footer">
-                    <p>Gabriel Vargas</p>
-                </div>
-            </a>
-        </div>
+        <h1 class="semester-title" id="semester-title"></h1>
+        <div class="students-grid" id="students-grid"></div>
     </section>
 
     <footer>
-        <p>Copyright &copy; 2026 Escuela de computación - ATI. Todos los derechos reservados</p>
+        <p id="footer-copy"></p>
     </footer>
 
 </body>
