@@ -43,6 +43,10 @@ function cargarConfiguracion(lang) {
     if (userLink) {
         userLink.title = config.profile;
         userLink.href = `./profile.html?ci=31754691&lang=${lang}`;
+        userLink.innerHTML = `
+            <img src="./icon/userIcon.svg" alt="${config.profile}">
+            <span class="user-label">${config.profile}</span>
+        `;
     }
 
     const semesterTitle = document.getElementById("semester-title");
@@ -54,6 +58,16 @@ function cargarConfiguracion(lang) {
     if (footerCopy) {
         footerCopy.textContent = config.copyRight;
     }
+}
+
+function configurarMenuDesplegable() {
+    const menuBtn = document.querySelector(".menu-toggle");
+    const navbar = document.querySelector(".navbar");
+    if (!menuBtn || !navbar) return;
+
+    menuBtn.addEventListener("click", () => {
+        navbar.classList.toggle("menu-open");
+    });
 }
 
 function renderizarPerfiles(listaPerfiles, lang, queryOriginal = "") {
@@ -139,6 +153,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const lang = obtenerIdiomaUrl();
     const params = new URLSearchParams(window.location.search);
     const searchInicial = params.get("search") || "";
+
+    configurarMenuDesplegable();
 
     const scriptConfig = document.createElement("script");
     scriptConfig.type = "text/javascript";

@@ -30,12 +30,26 @@ function cargarConfiguracionPerfil(lang) {
     if (userLink) {
         userLink.title = config.profile;
         userLink.href = `./profile.html?ci=31754691&lang=${lang}`;
+        userLink.innerHTML = `
+            <img src="./icon/userIcon.svg" alt="${config.profile}">
+            <span class="user-label">${config.profile}</span>
+        `;
     }
 
     const footerCopy = document.getElementById("footer-copy");
     if (footerCopy) {
         footerCopy.textContent = config.copyRight;
     }
+}
+
+function configurarMenuDesplegable() {
+    const menuBtn = document.querySelector(".menu-toggle");
+    const navbar = document.querySelector(".navbar");
+    if (!menuBtn || !navbar) return;
+
+    menuBtn.addEventListener("click", () => {
+        navbar.classList.toggle("menu-open");
+    });
 }
 
 function configurarBuscadorPerfil(lang) {
@@ -121,6 +135,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const lang = obtenerIdiomaUrl();
     const params = new URLSearchParams(window.location.search);
     const ci = params.get("ci") || "31754691";
+
+    configurarMenuDesplegable();
 
     const scriptConfig = document.createElement("script");
     scriptConfig.type = "text/javascript";
