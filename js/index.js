@@ -33,6 +33,44 @@ function cargarConfiguracion() {
     }
 }
 
+function renderizarPerfiles(listaPerfiles) {
+    const grid = document.getElementById("students-grid");
+    if (!grid) return;
+
+    grid.innerHTML = "";
+
+    listaPerfiles.forEach((estudiante) => {
+        const card = document.createElement("a");
+        card.href = `./profile.html?ci=${estudiante.ci}`;
+        card.className = "student-card";
+
+        const imgBig = `./${estudiante.ci}/${estudiante.ci}Big${estudiante.image_ext}`;
+        const imgSmall = `./${estudiante.ci}/${estudiante.ci}Small${estudiante.image_ext}`;
+
+        card.innerHTML = `
+            <div class="card-img-wrapper">
+                <picture>
+                    <source media="(min-width: 769px)" srcset="${imgBig}">
+                    <img src="${imgSmall}" alt="${estudiante.name}">
+                </picture>
+            </div>
+            <div class="card-footer">
+                <p>${estudiante.name}</p>
+            </div>
+        `;
+
+        card.addEventListener("click", (event) => {
+            event.preventDefault();
+            window.location.href = `./profile.html?ci=${estudiante.ci}`;
+        });
+
+        grid.appendChild(card);
+    });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     cargarConfiguracion();
+    if (typeof profiles !== "undefined") {
+        renderizarPerfiles(profiles);
+    }
 });
