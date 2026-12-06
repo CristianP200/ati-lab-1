@@ -1,9 +1,19 @@
-function cargarConfiguracion() {
+function obtenerIdiomaUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const lang = (params.get("lang") || "ES").toUpperCase();
+    const idiomasValidos = ["ES", "EN", "PT"];
+    return idiomasValidos.includes(lang) ? lang : "ES";
+}
+
+function cargarConfiguracion(lang) {
     if (typeof config === "undefined") return;
+
+    document.documentElement.lang = lang.toLowerCase();
 
     const logo = document.getElementById("logo");
     if (logo && Array.isArray(config.site)) {
         logo.innerHTML = `${config.site[0]}<span class="logo-sub">${config.site[1]}</span>${config.site[2]}`;
+        logo.href = `./index.html?lang=${lang}`;
     }
 
     const searchInput = document.getElementById("search-input");
@@ -19,7 +29,7 @@ function cargarConfiguracion() {
     const userLink = document.getElementById("user-profile-link");
     if (userLink) {
         userLink.title = config.profile;
-        userLink.href = "./profile.html?ci=31754691";
+        userLink.href = `./profile.html?ci=31754691&lang=${lang}`;
     }
 
     const semesterTitle = document.getElementById("semester-title");
@@ -33,7 +43,7 @@ function cargarConfiguracion() {
     }
 }
 
-function renderizarPerfiles(listaPerfiles) {
+function renderizarPerfiles(listaPerfiles, lang) {
     const grid = document.getElementById("students-grid");
     if (!grid) return;
 
@@ -41,7 +51,8 @@ function renderizarPerfiles(listaPerfiles) {
 
     listaPerfiles.forEach((estudiante) => {
         const card = document.createElement("a");
-        card.href = `./profile.html?ci=${estudiante.ci}`;
+        const targetUrl = `./profile.html?ci=${estudiante.ci}&lang=${lang}`;
+        card.href = targetUrl;
         card.className = "student-card";
 
         const imgBig = `./${estudiante.ci}/${estudiante.ci}Big${estudiante.image_ext}`;
@@ -61,7 +72,7 @@ function renderizarPerfiles(listaPerfiles) {
 
         card.addEventListener("click", (event) => {
             event.preventDefault();
-            window.location.href = `./profile.html?ci=${estudiante.ci}`;
+            window.location.href = targetUrl;
         });
 
         grid.appendChild(card);
@@ -69,8 +80,16 @@ function renderizarPerfiles(listaPerfiles) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    cargarConfiguracion();
-    if (typeof profiles !== "undefined") {
-        renderizarPerfiles(profiles);
-    }
+    const lang = obtenerIdiomaUrl();
+
+    const scriptConfig = document.createElement("script");
+    scriptConfig.type = "text/javascript";
+    scriptConfig.src = `./conf/config${lang}.json`;
+    scriptConfig.onload = () => {
+        cargarConfiguracion(lang);
+        if (typeof profiles !== "undefined") {
+            renderizarPerfiles(profiles, lang);
+        }
+    };
+    document.head.appendChild(scriptConfig);
 });

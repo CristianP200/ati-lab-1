@@ -1,9 +1,19 @@
-function cargarConfiguracionPerfil() {
+function obtenerIdiomaUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const lang = (params.get("lang") || "ES").toUpperCase();
+    const idiomasValidos = ["ES", "EN", "PT"];
+    return idiomasValidos.includes(lang) ? lang : "ES";
+}
+
+function cargarConfiguracionPerfil(lang) {
     if (typeof config === "undefined") return;
+
+    document.documentElement.lang = lang.toLowerCase();
 
     const logo = document.getElementById("logo");
     if (logo && Array.isArray(config.site)) {
         logo.innerHTML = `${config.site[0]}<span class="logo-sub">${config.site[1]}</span>${config.site[2]}`;
+        logo.href = `./index.html?lang=${lang}`;
     }
 
     const searchInput = document.getElementById("search-input");
@@ -19,7 +29,7 @@ function cargarConfiguracionPerfil() {
     const userLink = document.getElementById("user-profile-link");
     if (userLink) {
         userLink.title = config.profile;
-        userLink.href = "./profile.html?ci=31754691";
+        userLink.href = `./profile.html?ci=31754691&lang=${lang}`;
     }
 
     const footerCopy = document.getElementById("footer-copy");
@@ -96,14 +106,23 @@ function renderizarPerfilEstudiante() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    cargarConfiguracionPerfil();
+    const lang = obtenerIdiomaUrl();
     const params = new URLSearchParams(window.location.search);
     const ci = params.get("ci") || "31754691";
-    const scriptPerfil = document.createElement("script");
-    scriptPerfil.type = "text/javascript";
-    scriptPerfil.src = `./${ci}/profile.json`;
-    scriptPerfil.onload = () => {
-        renderizarPerfilEstudiante();
+
+    const scriptConfig = document.createElement("script");
+    scriptConfig.type = "text/javascript";
+    scriptConfig.src = `./conf/config${lang}.json`;
+    scriptConfig.onload = () => {
+        cargarConfiguracionPerfil(lang);
+
+        const scriptPerfil = document.createElement("script");
+        scriptPerfil.type = "text/javascript";
+        scriptPerfil.src = `./${ci}/profile.json`;
+        scriptPerfil.onload = () => {
+            renderizarPerfilEstudiante();
+        };
+        document.head.appendChild(scriptPerfil);
     };
-    document.head.appendChild(scriptPerfil);
+    document.head.appendChild(scriptConfig);
 });
